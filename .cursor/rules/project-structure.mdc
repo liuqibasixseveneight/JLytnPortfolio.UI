@@ -1,0 +1,166 @@
+---
+description: Project directory structure and important files
+globs: **/*
+alwaysApply: true
+---
+
+# Project Directory Structure
+
+This document outlines the directory structure and organization of the JLytnPortfolio.UI project.
+
+## Root Structure
+
+```
+PROJECT_ROOT/
+├── .cursor/              # Cursor IDE configuration
+│   ├── README.md         # Cursor documentation
+│   └── rules/            # Cursor rules (.mdc files)
+├── public/               # Static public assets
+│   └── vite.svg
+├── src/                  # Source code directory
+├── index.html            # Entry HTML file
+├── package.json          # Project dependencies and scripts
+├── package-lock.json     # Dependency lock file
+├── vite.config.ts        # Vite build configuration
+├── tsconfig.json         # TypeScript root config
+├── tsconfig.app.json     # TypeScript app config
+├── tsconfig.node.json    # TypeScript Node config
+├── eslint.config.js      # ESLint configuration
+└── README.md             # Project documentation
+```
+
+## Source Directory (`src/`)
+
+### Entry Points
+- `main.tsx` - React application entry point
+- `App.tsx` - Root App component
+- `App.styles.ts` - Root-level styled components (AppWrapper, AppInnerWrapper, CanvasWrapper)
+- `index.css` - Global CSS styles and font imports
+
+### Components Directory (`src/components/`)
+
+The project follows **Atomic Design** principles:
+
+#### UI Components (`src/components/ui/`)
+
+**Atoms** (`src/components/ui/atoms/`)
+- Smallest, indivisible components
+- Each atom has its own directory with:
+  - `ComponentName.tsx` - Component implementation
+  - `ComponentName.styles.ts` - Styled-components styles
+  - `index.ts` - Export file
+- Current atoms:
+  - `Logo/` - Site logo component
+  - `MenuButton/` - Menu button/navigation component
+- `atoms/index.ts` - Barrel export for all atoms
+
+**Molecules** (`src/components/ui/molecules/`)
+- Composed of atoms, forming simple component groups
+- Each molecule has its own directory with:
+  - `ComponentName.tsx` - Component implementation
+  - `ComponentName.styles.ts` - Styled-components styles
+  - `index.ts` - Export file
+- Current molecules:
+  - `Header/` - Header component (composed of Logo, Tagline, MenuButton)
+- `molecules/index.ts` - Barrel export for all molecules
+
+**Organisms** (`src/components/ui/organisms/`)
+- Complex components composed of molecules and/or atoms
+- Each organism has its own directory with:
+  - `ComponentName.tsx` - Component implementation
+  - `ComponentName.styles.ts` - Styled-components styles
+  - `index.ts` - Export file
+  - Additional supporting files as needed
+- Current organisms:
+  - `HeroGradient/` - Complex gradient background component with:
+    - `HeroGradient.tsx` - Main component
+    - `HeroGradient.styles.ts` - Styles
+    - `shaders.ts` - WebGL shader code (vertex and fragment shaders)
+    - `types.ts` - TypeScript type definitions
+    - `utils/` - Utility functions:
+      - `animation.ts` - Animation loop logic
+      - `cleanup.ts` - Resource cleanup
+      - `config.ts` - Configuration constants
+      - `handlers.ts` - Event handlers (mouse, resize)
+      - `hexToRgb.ts` - Color utility
+      - `setup.ts` - Scene initialization
+      - `types.ts` - Utility type definitions
+      - `index.ts` - Barrel export
+- `organisms/index.ts` - Barrel export for all organisms
+
+**UI Index** (`src/components/ui/index.ts`)
+- Barrel export for all UI components
+
+#### Pages (`src/components/pages/`)
+- Page-level components (currently minimal)
+- `pages/index.ts` - Barrel export
+
+### Other Directories
+
+- `src/lab/` - Empty directory (legacy/experimental code location)
+
+## Component File Structure
+
+Each component follows this structure:
+
+```
+ComponentName/
+├── ComponentName.tsx         # Main component file
+├── ComponentName.styles.ts   # Styled-components (if needed)
+├── index.ts                  # Export file
+└── [other files]             # Additional supporting files
+```
+
+## Technology Stack
+
+- **React 19** - UI library
+- **TypeScript** - Type-safe JavaScript
+- **Vite** - Build tool and dev server
+- **Styled Components** - CSS-in-JS styling
+- **Three.js** - 3D graphics (used in HeroGradient)
+- **React Three Fiber** - React renderer for Three.js
+- **GSAP** - Animation library
+
+## Key Configuration Files
+
+- `vite.config.ts` - Build configuration
+- `tsconfig.json` - TypeScript compiler options
+- `eslint.config.js` - Code linting rules
+- `package.json` - Dependencies and npm scripts
+
+## Import Conventions
+
+- Use barrel exports from index files when available
+- Components should import from their level or below (atoms → molecules → organisms)
+- Styled components follow naming: `ComponentNameWrapper` or `ComponentNameStyled`
+
+## CSS/Styling Conventions
+
+- **Alphabetical Property Ordering**: All CSS properties (in `.styles.ts` files or inline styles) must be in alphabetical order
+  - Example:
+    ```typescript
+    export const ButtonWrapper = styled.button`
+      align-items: center;
+      background: #1f2937;
+      border: none;
+      border-radius: 0.5rem;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.75rem 1.5rem;
+      text-transform: uppercase;
+    `;
+    ```
+  - This applies to:
+    - Styled-components in `.styles.ts` files
+    - Inline styles in components
+    - CSS-in-JS template literals
+
+## Notes
+
+- The `src/lab/` directory is empty and can be used for experimental code
+- All UI components are organized following Atomic Design principles
+- Styled-components are colocated with their components
+- Type definitions are kept close to their usage (component-level types)

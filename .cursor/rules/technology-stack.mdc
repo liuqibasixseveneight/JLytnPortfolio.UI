@@ -1,0 +1,211 @@
+---
+description: Technology stack, dependency versions, and best practices
+globs: **/*
+alwaysApply: true
+---
+
+# Technology Stack & Dependencies
+
+This document outlines the technology stack, dependency versions, and best practices for the JLytnPortfolio.UI project.
+
+## Core Framework & Runtime
+
+### React
+- **Version:** `19.2.0`
+- **Type:** Production dependency
+- **Notes:**
+  - React 19 is the latest major version with significant changes
+  - Features: `use()` hook for promises, automatic batching improvements, form actions, server components support
+  - **Best Practices:**
+    - Use functional components and hooks exclusively
+    - Leverage React 19's improved automatic batching (no need for `flushSync` in most cases)
+    - Consider using the new `use()` hook for async data fetching
+    - Form actions can simplify form handling (if using forms)
+
+### React DOM
+- **Version:** `19.2.0`
+- **Type:** Production dependency
+- **Notes:** Must match React version exactly
+
+## Build Tools & Development
+
+### Vite
+- **Version:** `7.2.4`
+- **Type:** Dev dependency
+- **Notes:**
+  - Vite 7 is a very recent major version
+  - **Best Practices:**
+    - Use the built-in HMR (Hot Module Replacement) for fast development
+    - Leverage Vite's native ESM support
+    - Configure `vite.config.ts` for project-specific optimizations
+    - Use environment variables with `import.meta.env`
+
+### TypeScript
+- **Version:** `~5.9.3`
+- **Type:** Dev dependency
+- **Notes:**
+  - Recent stable version with good React 19 support
+  - **Best Practices:**
+    - Use strict mode in `tsconfig.json`
+    - Prefer type inference where possible
+    - Use `interface` for component props and object shapes
+    - Leverage utility types (`Pick`, `Omit`, `Partial`, etc.)
+
+### ESLint
+- **Version:** `9.39.1`
+- **Type:** Dev dependency
+- **Plugins:**
+  - `eslint-plugin-react-hooks` - Enforces React hooks rules
+  - `eslint-plugin-react-refresh` - Supports React Fast Refresh
+- **Best Practices:**
+  - Run `npm run lint` before commits
+  - Fix linting errors promptly to maintain code quality
+
+## Styling
+
+### Styled Components
+- **Version:** `6.1.19`
+- **Type:** Production dependency
+- **Notes:**
+  - Latest major version (v6)
+  - **Best Practices:**
+    - Colocate styles with components (`ComponentName.styles.ts`)
+    - Use theme provider for global styling tokens if needed
+    - Export styled components with descriptive names (e.g., `LogoWrapper`, `HeaderWrapper`)
+    - Avoid inline styles when styled-components can handle it
+    - Use CSS-in-JS features: props-based styling, media queries, pseudo-selectors
+
+## 3D Graphics & WebGL
+
+### Three.js Ecosystem
+- **Three.js:** `0.182.0`
+- **@react-three/fiber:** `9.4.2` - React renderer for Three.js
+- **@react-three/drei:** `10.7.7` - Helpers and abstractions
+- **@react-three/postprocessing:** `3.0.4` - Post-processing effects
+- **@react-three/rapier:** `2.2.0` - Physics engine integration
+- **Type:** Production dependencies
+- **Notes:**
+  - Full Three.js ecosystem for 3D graphics
+  - **Best Practices:**
+    - Use React Three Fiber for declarative 3D scenes
+    - Leverage Drei helpers for common patterns (OrbitControls, Text, etc.)
+    - Clean up Three.js resources in `useEffect` cleanup (geometries, materials, textures)
+    - Use `@react-three/fiber` Canvas component for scene management
+    - For raw Three.js (like in HeroGradient), manually manage lifecycle and cleanup
+
+## Animation
+
+### GSAP (GreenSock Animation Platform)
+- **GSAP Core:** `3.14.1`
+- **@gsap/react:** `2.1.2` - React bindings
+- **Type:** Production dependencies
+- **Notes:**
+  - Industry-standard animation library
+  - **Best Practices:**
+    - Use `@gsap/react` hooks for React integration
+    - Clean up animations in `useEffect` cleanup
+    - Prefer GSAP over CSS animations for complex sequences
+    - Use `gsap.to()`, `gsap.from()`, `gsap.timeline()` for animations
+    - Consider performance: use `will-change` CSS property sparingly
+
+## Routing
+
+### React Router
+- **Version:** `7.10.1`
+- **Type:** Production dependency
+- **Notes:**
+  - React Router v7 is a recent major version with breaking changes
+  - **Best Practices:**
+    - Use the new Router API if implementing routing
+    - Prefer data loaders and actions for data fetching
+    - Use `<Link>` components for navigation
+    - Handle loading and error states appropriately
+    - **Note:** Currently not actively used in the project (installed but not configured)
+
+## Type Definitions
+
+- **@types/react:** `19.2.5`
+- **@types/react-dom:** `19.2.3`
+- **@types/three:** `0.181.0`
+- **@types/node:** `24.10.1`
+- **Type:** Dev dependencies
+- **Notes:** Keep these in sync with the actual library versions
+
+## General Best Practices
+
+### Dependency Management
+
+1. **Version Pinning:**
+   - Use `^` (caret) for most dependencies to allow minor and patch updates
+   - Use `~` (tilde) only when you need stricter control
+   - Exact versions for critical dependencies that must not change
+
+2. **Regular Updates:**
+   - Run `npm outdated` regularly to check for updates
+   - Review changelogs before major version updates
+   - Test thoroughly after updating dependencies
+
+3. **Security:**
+   - Run `npm audit` regularly to check for vulnerabilities
+   - Address high and critical vulnerabilities promptly
+   - Consider using `npm audit fix` for automatic fixes (with testing)
+
+4. **Lock File:**
+   - Always commit `package-lock.json` to version control
+   - This ensures consistent dependency versions across environments
+
+### Code Organization
+
+1. **Imports:**
+   - Use absolute imports from `src/` when possible
+   - Group imports: React → third-party → local → types
+   - Use barrel exports (index.ts) for cleaner imports
+
+2. **Component Patterns:**
+   - Follow Atomic Design principles (atoms → molecules → organisms)
+   - Keep components small and focused
+   - Extract reusable logic into custom hooks
+   - Use TypeScript for all component props
+
+3. **Performance:**
+   - Use `React.memo()` for expensive components
+   - Use `useMemo()` and `useCallback()` judiciously (don't over-optimize)
+   - Profile before optimizing
+   - Leverage React 19's improved automatic batching
+
+### Development Workflow
+
+1. **Scripts:**
+   - `npm run dev` - Start development server (Vite)
+   - `npm run build` - Build for production (TypeScript + Vite)
+   - `npm run lint` - Run ESLint
+   - `npm run preview` - Preview production build
+
+2. **Hot Reload:**
+   - Vite provides instant HMR
+   - Changes to components update without full page reload
+   - Styled-components styles update in real-time
+
+3. **Type Checking:**
+   - TypeScript runs during build
+   - IDE should show type errors in real-time
+   - Fix type errors before committing
+
+## Important Notes
+
+⚠️ **Cutting-Edge Versions:**
+- This project uses very recent major versions (React 19, Vite 7, React Router 7)
+- These versions may have breaking changes and fewer community resources
+- Monitor for updates and breaking changes in patch/minor releases
+- Some third-party libraries may not yet fully support React 19
+
+⚠️ **React Router:**
+- Currently installed but not actively used
+- If implementing routing, ensure React Router v7 compatibility
+- Consider migration guide if coming from v6
+
+✅ **Stable Choices:**
+- Styled Components v6 is mature and stable
+- GSAP is industry-standard and stable
+- Three.js ecosystem is well-established
+- TypeScript 5.9 is stable and feature-complete

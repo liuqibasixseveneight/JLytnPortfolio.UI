@@ -1,0 +1,20 @@
+/**
+  * Fonts
+  * --------------------------------------------------------------
+  * Montserrat
+  */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  /* for debugging */
+  /* outline: 2px solid rgba(200, 10, 20, 0.4); */
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+}
