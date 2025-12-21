@@ -9,12 +9,24 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  /* for debugging */
+  /* For debugging */
   /* outline: 2px solid rgba(200, 10, 20, 0.4); */
+}
+
+html {
+  overflow-x: hidden;
 }
 
 body {
   font-family: 'Montserrat', sans-serif;
   letter-spacing: -0.02em;
   line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
 }

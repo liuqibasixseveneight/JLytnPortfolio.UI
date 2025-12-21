@@ -1,2 +1,12 @@
 export type HeroGradientProps = {};
 
+
+
+
+
+
+
+
+
+
+

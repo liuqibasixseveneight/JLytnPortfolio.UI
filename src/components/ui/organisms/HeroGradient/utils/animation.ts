@@ -82,4 +82,3 @@ export const createAnimationLoop = (scene: SceneState) => {
 
   return animate;
 };
-

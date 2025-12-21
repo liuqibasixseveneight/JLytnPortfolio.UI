@@ -79,4 +79,3 @@ export const createResizeHandler = (
     scene.frameCount = 0;
   };
 };
-

@@ -11,3 +11,13 @@ export const HeroGradientWrapper = styled.div`
   z-index: 1;
 `;
 
+
+
+
+
+
+
+
+
+
+

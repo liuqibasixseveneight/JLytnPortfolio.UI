@@ -3,6 +3,7 @@ import styled from 'styled-components';
 export interface ButtonWrapperProps {
   $variant?: 'primary' | 'secondary' | 'outline';
   $size?: 'small' | 'medium' | 'large';
+  $hasDropShadow?: boolean;
 }
 
 export const ButtonWrapper = styled.button<ButtonWrapperProps>`
@@ -23,15 +24,17 @@ export const ButtonWrapper = styled.button<ButtonWrapperProps>`
   padding: ${(props) => {
     switch (props.$size) {
       case 'small':
-        return '0.5rem 1rem';
+        return '0.75rem 1rem';
       case 'large':
-        return '0.875rem 1.75rem';
+        return '1.125rem 1.75rem';
       default:
-        return '0.75rem 1.5rem';
+        return '1rem 1.5rem';
     }
   }};
   border: none;
   border-radius: 2rem;
+  box-shadow: ${(props) =>
+    props.$hasDropShadow ? '0 8px 16px rgba(0, 0, 0, 0.25)' : 'none'};
   cursor: pointer;
   text-transform: uppercase;
   transition: all 0.2s ease;
@@ -40,30 +43,31 @@ export const ButtonWrapper = styled.button<ButtonWrapperProps>`
     switch (props.$variant) {
       case 'secondary':
         return `
-          background: #f3f4f6;
-          color: #1f2937;
-          &:hover {
-            background: #e5e7eb;
-          }
-        `;
+        background: #fff;
+        color: #000;
+        &:hover {
+          background: #e5e5e5;    
+        }
+      `;
       case 'outline':
         return `
-          background: transparent;
-          color: #1f2937;
-          border: 1px solid #d1d5db;
-          &:hover {
-            background: #f9fafb;
-            border-color: #9ca3af;
-          }
-        `;
+        background: transparent;
+        color: #000;              
+        border: 1px solid #000;   
+
+        &:hover {
+          background: #000;       
+          color: #fff;            
+        }
+      `;
       default:
         return `
-          background: #1f2937;
-          color: #ffffff;
-          &:hover {
-            background: #111827;
-          }
-        `;
+        background: #000;         
+        color: #fff;              
+        &:hover {
+          background: #333;       
+        }
+      `;
     }
   }}
 

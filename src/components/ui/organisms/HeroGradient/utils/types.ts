@@ -19,5 +19,3 @@ export interface SceneState {
   lastMoveTime: number;
   animationId: number;
 }
-
-

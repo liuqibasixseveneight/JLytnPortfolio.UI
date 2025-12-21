@@ -130,9 +130,46 @@ ComponentName/
 
 ## Import Conventions
 
+- **Line separation between external and local imports**: Always include a blank line between external/relative imports (from `'react'`, `'gsap'`, etc.) and local imports (from `'./MyComponent'`, `'../utils'`, etc.)
+  - Example:
+    ```typescript
+    import { useEffect, useRef } from 'react';
+    import gsap from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+    import MyComponent from './MyComponent';
+    import { Button } from '../ui/atoms';
+    import { WithLenisOptions } from './types';
+    ```
 - Use barrel exports from index files when available
 - Components should import from their level or below (atoms → molecules → organisms)
 - Styled components follow naming: `ComponentNameWrapper` or `ComponentNameStyled`
+
+## TypeScript Type Conventions
+
+- **Always use `type` instead of `interface`**: Never use `interface` for type definitions. Always use `type` explicitly.
+  - Example:
+    ```typescript
+    // Good - use type
+    export type ButtonProps = {
+      label: string;
+      onClick: () => void;
+      disabled?: boolean;
+    };
+
+    // Bad - never use interface
+    export interface ButtonProps {
+      label: string;
+      onClick: () => void;
+      disabled?: boolean;
+    }
+    ```
+  - This applies to:
+    - Component prop types
+    - Configuration object types
+    - Function parameter types
+    - All type definitions in `types.ts` files
+    - HOC options and configuration types
 
 ## CSS/Styling Conventions
 

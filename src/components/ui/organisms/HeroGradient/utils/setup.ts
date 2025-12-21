@@ -187,4 +187,3 @@ export const initializeScene = (container: HTMLElement): SceneState => {
     animationId: 0,
   };
 };
-
