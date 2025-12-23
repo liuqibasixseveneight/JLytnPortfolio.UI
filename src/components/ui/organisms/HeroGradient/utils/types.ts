@@ -1,21 +1,21 @@
 import * as THREE from 'three';
 
-export interface SceneState {
+export type SceneState = {
+  animationId: number;
   camera: THREE.OrthographicCamera;
-  renderer: THREE.WebGLRenderer;
+  currentFluidTarget: THREE.WebGLRenderTarget;
+  displayMaterial: THREE.ShaderMaterial;
+  displayPlane: THREE.Mesh;
+  fluidMaterial: THREE.ShaderMaterial;
+  fluidPlane: THREE.Mesh;
   fluidTarget1: THREE.WebGLRenderTarget;
   fluidTarget2: THREE.WebGLRenderTarget;
-  currentFluidTarget: THREE.WebGLRenderTarget;
-  previousFluidTarget: THREE.WebGLRenderTarget;
-  fluidMaterial: THREE.ShaderMaterial;
-  displayMaterial: THREE.ShaderMaterial;
-  fluidPlane: THREE.Mesh;
-  displayPlane: THREE.Mesh;
   frameCount: number;
+  lastMoveTime: number;
   mouseX: number;
   mouseY: number;
   prevMouseX: number;
   prevMouseY: number;
-  lastMoveTime: number;
-  animationId: number;
-}
+  previousFluidTarget: THREE.WebGLRenderTarget;
+  renderer: THREE.WebGLRenderer;
+};

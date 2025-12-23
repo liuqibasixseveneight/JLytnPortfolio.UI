@@ -8,60 +8,18 @@ import {
   GridItem,
   GridLayout,
   IntroText,
+  ProjectsGrid,
   SectionHeading,
 } from '../../../../ui';
-import { ProjectsGrid } from '../ProjectsGrid';
+
 import {
   HomeContentWrapper,
   IntroSectionWrapper,
   ProjectsSectionWrapper,
 } from './HomeContent.styles';
+import { projects } from './projects';
 
 gsap.registerPlugin(ScrollTrigger);
-
-const projects = [
-  {
-    alt: 'CluedIn',
-    imageSrc: '/assets/images/cluedin.webp',
-    tags: ['WEB', 'DEVELOPMENT', 'DATA', 'PLATFORM'],
-    title: 'CluedIn',
-  },
-  {
-    alt: 'OneResponse',
-    imageSrc:
-      'https://images.unsplash.com/photo-1612574935301-af13ccce9258?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    tags: ['WEB', 'MOBILE', 'DEVELOPMENT', 'HEALTHCARE'],
-    title: 'OneResponse',
-  },
-  {
-    alt: 'OneED',
-    imageSrc:
-      'https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?q=80&w=1612&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    tags: ['WEB', 'MOBILE', 'DEVELOPMENT', 'HEALTHCARE'],
-    title: 'OneED',
-  },
-  {
-    alt: 'CV Host',
-    imageSrc:
-      'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=1744&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    tags: ['WEB', 'DEVELOPMENT', 'PLATFORM'],
-    title: 'CV Host',
-  },
-  {
-    alt: 'Codesplanation',
-    imageSrc:
-      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1744&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    tags: ['WEB', 'DEVELOPMENT', 'PLATFORM', 'TOOL'],
-    title: 'Codesplanation',
-  },
-  {
-    alt: 'Portfolio',
-    imageSrc:
-      'https://images.unsplash.com/photo-1669295384050-a1d4357bd1d7?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    tags: ['WEB', 'DEVELOPMENT', 'SHOWCASE'],
-    title: 'Portfolio',
-  },
-];
 
 export const HomeContent = () => {
   const homeContentRef = useRef<HTMLDivElement>(null);
@@ -126,7 +84,7 @@ export const HomeContent = () => {
         <GridItem $gridColumn='1/6' $gridRow='3'>
           <img
             ref={imgRef}
-            src='https://images4.alphacoders.com/136/thumb-1920-1369877.jpeg'
+            src='https://images.unsplash.com/photo-1762417108285-3dcef5ae3dc7?q=80&w=2232&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
             alt='Frontend Developer placeholder'
             style={{
               display: 'block',
@@ -144,9 +102,35 @@ export const HomeContent = () => {
         </GridItem>
 
         <GridItem $gridColumn='1/13' $gridRow='5'>
-          <ProjectsSectionWrapper>
-            <ProjectsGrid projects={projects} />
-          </ProjectsSectionWrapper>
+          <div
+            style={{
+              alignItems: 'flex-start',
+              display: 'flex',
+              gap: '4rem',
+              minHeight: '200vh',
+              width: '100%',
+            }}
+          >
+            <div
+              style={{
+                alignSelf: 'flex-start',
+                flex: '0 0 auto',
+                fontSize: 'clamp(1rem, 2vw, 1.5rem)',
+                height: 'fit-content',
+                lineHeight: '1.6',
+                maxWidth: '300px',
+                position: 'sticky',
+                top: 0,
+                width: '100%',
+              }}
+            >
+              Check out my projects. Let me know what you think, or if you have
+              any questions!
+            </div>
+            <ProjectsSectionWrapper>
+              <ProjectsGrid projects={projects} />
+            </ProjectsSectionWrapper>
+          </div>
         </GridItem>
       </GridLayout>
     </HomeContentWrapper>

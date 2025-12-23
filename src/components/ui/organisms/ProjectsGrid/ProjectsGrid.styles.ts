@@ -12,8 +12,3 @@ export const ProjectsGridWrapper = styled.div`
 
 
 
-
-
-
-
-

@@ -1,12 +1,12 @@
-import { forwardRef } from 'react';
+import { forwardRef, type RefObject } from 'react';
 import { FiArrowRight } from 'react-icons/fi';
 
 import { ProjectTitleWithArrowWrapper, ProjectTitle } from './ProjectTitleWithArrow.styles';
 
 export type ProjectTitleWithArrowProps = {
-  arrowRef: React.RefObject<HTMLSpanElement | null>;
+  arrowRef: RefObject<HTMLSpanElement | null>;
   title: string;
-  titleRef: React.RefObject<HTMLDivElement | null>;
+  titleRef: RefObject<HTMLDivElement | null>;
 };
 
 export const ProjectTitleWithArrow = forwardRef<HTMLDivElement, ProjectTitleWithArrowProps>(
@@ -16,11 +16,11 @@ export const ProjectTitleWithArrow = forwardRef<HTMLDivElement, ProjectTitleWith
         <span
           ref={arrowRef}
           style={{
-            opacity: 0,
             display: 'inline-flex',
+            flexShrink: 0,
             marginRight: '0.5rem',
             marginTop: '8px',
-            flexShrink: 0,
+            opacity: 0,
           }}
         >
           <FiArrowRight size={'3rem'} />
@@ -32,4 +32,6 @@ export const ProjectTitleWithArrow = forwardRef<HTMLDivElement, ProjectTitleWith
 );
 
 ProjectTitleWithArrow.displayName = 'ProjectTitleWithArrow';
+
+
 

@@ -13,4 +13,6 @@ export const IntroSectionWrapper = styled.div`
   padding: 2rem;
 `;
 
-export const ProjectsSectionWrapper = styled.div``;
+export const ProjectsSectionWrapper = styled.div`
+  flex: auto;
+`;

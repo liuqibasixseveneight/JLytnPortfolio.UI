@@ -1,10 +1,10 @@
 import styled from 'styled-components';
 
-export interface ButtonWrapperProps {
+export type ButtonWrapperProps = {
   $variant?: 'primary' | 'secondary' | 'outline';
   $size?: 'small' | 'medium' | 'large';
   $hasDropShadow?: boolean;
-}
+};
 
 export const ButtonWrapper = styled.button<ButtonWrapperProps>`
   font-family: 'Montserrat', sans-serif;
@@ -52,12 +52,12 @@ export const ButtonWrapper = styled.button<ButtonWrapperProps>`
       case 'outline':
         return `
         background: transparent;
-        color: #000;              
-        border: 1px solid #000;   
+        border: 1px solid #000;
+        color: #000;
 
         &:hover {
-          background: #000;       
-          color: #fff;            
+          background: #000;
+          color: #fff;
         }
       `;
       default:

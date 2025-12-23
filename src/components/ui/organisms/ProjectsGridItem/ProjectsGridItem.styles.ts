@@ -5,3 +5,6 @@ export const ProjectsGridItemWrapper = styled.div`
   margin-bottom: 4rem;
   width: 100%;
 `;
+
+
+

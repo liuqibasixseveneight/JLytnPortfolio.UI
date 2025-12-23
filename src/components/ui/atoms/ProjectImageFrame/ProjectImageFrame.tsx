@@ -45,3 +45,6 @@ export const ProjectImageFrame = ({ imageSrc }: ProjectImageFrameProps) => {
     />
   );
 };
+
+
+

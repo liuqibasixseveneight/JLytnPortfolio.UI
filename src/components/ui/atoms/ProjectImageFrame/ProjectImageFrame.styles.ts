@@ -13,7 +13,3 @@ export const ProjectImageFrameWrapper = styled.div`
 
 
 
-
-
-
-
